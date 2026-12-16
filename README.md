@@ -11,8 +11,8 @@ patterns.
 ## Status
 
 - **Built:** scripts that seed a dev store with products, orders and returns, and
-  an [export](#export) of that data from the app's home page.
-- **Not built yet:** saving the export to S3 and giving it to a model.
+  an [export](#export) of that data to S3.
+- **Not built yet:** processing or displaying exported data on app UI.
 
 ## Setup
 
@@ -57,7 +57,10 @@ You need Node.js 22.20 or later in the 22.x line, or 24.5 or later.
    **Access requests** > **Protected customer data** > **Manage**. A dev store
    doesn't need an app review.
 
-4. Start the app, then press `P` to open it and install it on your dev store:
+4. In the same **Access requests** settings, enable bulk queries, which the
+   export uses. Shopify turns this off again after 31 days without one.
+
+5. Start the app, then press `P` to open it and install it on your dev store:
 
    ```shell
    npm run dev
@@ -68,8 +71,8 @@ frame inside the store admin, and a temporary tunnel connects the two by giving
 your laptop a public web address.
 
 The Shopify CLI supplies Shopify's environment variables and prepares the local
-SQLite database, which only stores sessions. The only variables you set yourself
-are the ones for the [S3 bucket](#s3-bucket).
+SQLite database, which stores sessions and a record of each saved export. The
+only variables you set yourself are the ones for the [S3 bucket](#s3-bucket).
 
 If you see `The table main.Session does not exist`, run `npm run setup`.
 
@@ -84,9 +87,8 @@ npm run dev -- --tunnel-url=https://<your-tunnel-host>:<port>
 
 ### S3 bucket
 
-The pipeline will write its output, as JSONL files, to a private S3 bucket in
-your own AWS account. Nothing writes to it yet, so you can skip this for now. The
-seed scripts and the export don't need it.
+The [export](#export) saves its files to a private S3 bucket in your own AWS
+account. The seed scripts don't need it.
 
 1. [Create an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html).
    Leave **Block Public Access** on, because the output may include customer
@@ -180,7 +182,20 @@ questions to ask and the answers to expect. Don't give it to the model.
 
 On the app's home page, **Start export** runs a Shopify
 [bulk query](https://shopify.dev/docs/api/usage/bulk-operations/queries) over
-the store's orders. When it finishes, **Download latest** gives you a JSONL file.
+the store's orders. When the query finishes, Shopify sends the app a
+`bulk_operations/finish` webhook. The app then builds the rows and saves them to
+S3 as a JSONL file, even if the page has been closed. **Download latest** opens a
+link to the newest file that works for one minute.
+
+Every export gets its own file, named by its start time and Shopify's ID for it:
+
+```text
+returns-export/<store>.myshopify.com/2026-12-16T23-03-38Z-9046683582637.jsonl
+```
+
+If the page says an export wasn't saved, look for the error in the `npm run dev`
+output. Shopify resends a failed webhook for up to 4 hours, so the file may still
+arrive once the problem is fixed.
 
 Each row is one unit ordered, so an item bought three times gives three rows. It
 has the order, product and price, plus the return's status, reason, notes and
@@ -202,9 +217,9 @@ lists every column.
 | Path                  | Contents                                              |
 | --------------------- | ----------------------------------------------------- |
 | `app/`                | The Shopify app: routes, webhooks and authentication  |
-| `app/returns-export/` | The bulk query, and the code that turns it into rows  |
+| `app/returns-export/` | The bulk query, its rows and saving them to S3        |
 | `docs/`               | The demo guide                                        |
-| `prisma/`             | Schema and migrations for session storage             |
+| `prisma/`             | Schema and migrations for sessions and saved exports  |
 | `scripts/seed/`       | The seed scripts, with shared helpers in `lib/`       |
 | `scripts/seed/data/`  | The products, orders and returns to create, as JSON   |
 | `shopify.app.toml`    | App configuration: access scopes, webhooks and events |
@@ -231,7 +246,8 @@ To check changes, run `npm run typecheck` and `npm run lint`.
 - **Only recent orders are exported.** Shopify limits apps to the last 60 days of
   orders unless it approves them for the `read_all_orders` scope.
 - **The export is built in memory.** That's fine for a dev store, but a large
-  store would need it streamed.
+  store would need it streamed, and saved outside the webhook request, which
+  Shopify cuts off after five seconds.
 
 ## Further reading
 

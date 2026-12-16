@@ -118,27 +118,47 @@ export async function startExport(admin: Admin): Promise<string | null> {
     : null;
 }
 
+const BULK_EXPORT_FIELDS = `#graphql
+  fragment BulkExportFields on BulkOperation {
+    id
+    status
+    errorCode
+    createdAt
+    completedAt
+    rootObjectCount
+    url
+  }`;
+
 /**
  * Returns the most recent export on the store. This is the app's only bulk
- * query, so there is no need to store operation IDs.
+ * query, so any bulk query it finds is an export.
  */
 export async function latestExport(admin: Admin): Promise<BulkExport | null> {
   const response = await admin.graphql(
     `#graphql
       query LatestReturnsExport {
         bulkOperations(first: 1, query: "operation_type:QUERY") {
-          nodes {
-            id
-            status
-            errorCode
-            createdAt
-            completedAt
-            rootObjectCount
-            url
-          }
+          nodes { ...BulkExportFields }
         }
-      }`,
+      }
+      ${BULK_EXPORT_FIELDS}`,
   );
   const { data } = await response.json();
   return data.bulkOperations.nodes[0] ?? null;
+}
+
+export async function findExport(
+  admin: Admin,
+  id: string,
+): Promise<BulkExport | null> {
+  const response = await admin.graphql(
+    `#graphql
+      query ReturnsExportById($id: ID!) {
+        bulkOperation(id: $id) { ...BulkExportFields }
+      }
+      ${BULK_EXPORT_FIELDS}`,
+    { variables: { id } },
+  );
+  const { data } = await response.json();
+  return data.bulkOperation;
 }

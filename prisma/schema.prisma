@@ -32,3 +32,17 @@ model Session {
   refreshToken        String?
   refreshTokenExpires DateTime?
 }
+
+/// An export whose rows have been saved to S3.
+model SavedExport {
+  /// ID of the Shopify bulk operation that produced it.
+  operationId String   @id
+  shop        String
+  /// The file's key in the S3 bucket.
+  key         String
+  completedAt DateTime
+  orderCount  Int
+  rowCount    Int
+
+  @@index([shop, completedAt])
+}

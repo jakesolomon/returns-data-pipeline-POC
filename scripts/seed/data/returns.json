@@ -1,0 +1,304 @@
+{
+  "returns": [
+    {
+      "key": "seed-return-01",
+      "orderKey": "seed-order-01",
+      "sku": "VIDEOGRAPHER",
+      "reason": "item-not-as-described",
+      "note": "Looked matte in the pictures, what turned up is super glossy",
+      "daysAfterOrder": 10,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-02",
+      "orderKey": "seed-order-02",
+      "sku": "HYDROGEN-L",
+      "reason": "changed-my-mind",
+      "note": "Didn't love how it rode. Honestly felt like a size down from my old L, toes hanging right over the edge",
+      "daysAfterOrder": 9,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-03",
+      "orderKey": "seed-order-03",
+      "sku": "HYDROGEN-L",
+      "reason": "changed-my-mind",
+      "note": "Bought two boards to compare and kept the other one. Nothing wrong with it",
+      "daysAfterOrder": 14,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-04",
+      "orderKey": "seed-order-03",
+      "sku": "VIDEOGRAPHER",
+      "reason": "item-not-as-described",
+      "note": "Photos show a deep turquoise. Mine is basically mint green. Nice board but not the one in the photo",
+      "daysAfterOrder": 8,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-05",
+      "orderKey": "seed-order-04",
+      "sku": "HYDROGEN-M",
+      "reason": "too-small",
+      "note": "Way too small for a medium. My other M boards fit fine",
+      "daysAfterOrder": 8,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-06",
+      "orderKey": "seed-order-04",
+      "sku": "MINIMAL",
+      "reason": "changed-my-mind",
+      "note": "",
+      "daysAfterOrder": 12,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-07",
+      "orderKey": "seed-order-05",
+      "sku": "HYDROGEN-M",
+      "reason": "other-reason",
+      "note": "sizing chart is off, followed it exactly & M is more like a S",
+      "daysAfterOrder": 12,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-08",
+      "orderKey": "seed-order-06",
+      "sku": "COMPLETE-POWDER",
+      "reason": "too-big",
+      "note": "Bit long for me, I'm only 5'2. Great board otherwise",
+      "daysAfterOrder": 9,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-09",
+      "orderKey": "seed-order-06",
+      "sku": "HYDROGEN-M",
+      "reason": "changed-my-mind",
+      "note": "not for me. boots overhang on both sides, should of got the L I guess",
+      "daysAfterOrder": 10,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-10",
+      "orderKey": "seed-order-06",
+      "sku": "LIQUID",
+      "reason": "damaged-or-defective",
+      "note": "Base was already peeling away from the edge when I took it out of the box. Box itself was perfect",
+      "daysAfterOrder": 7,
+      "refund": true,
+      "restock": false
+    },
+    {
+      "key": "seed-return-11",
+      "orderKey": "seed-order-07",
+      "sku": "LIQUID",
+      "reason": "damaged-or-defective",
+      "note": "bottom layer coming off near the tail, never even rode it",
+      "daysAfterOrder": 12,
+      "refund": true,
+      "restock": false
+    },
+    {
+      "key": "seed-return-12",
+      "orderKey": "seed-order-07",
+      "sku": "VIDEOGRAPHER",
+      "reason": "item-not-as-described",
+      "note": "shiny!! website pic is NOT shiny",
+      "daysAfterOrder": 13,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-13",
+      "orderKey": "seed-order-08",
+      "sku": "HYDROGEN-S",
+      "reason": "too-small",
+      "note": "too small even for my daughter and she always rides a small",
+      "daysAfterOrder": 7,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-14",
+      "orderKey": "seed-order-08",
+      "sku": "LIQUID",
+      "reason": "damaged-or-defective",
+      "note": "Delaminating. You can fit a fingernail between the base and the core straight out of the packaging",
+      "daysAfterOrder": 9,
+      "refund": true,
+      "restock": false
+    },
+    {
+      "key": "seed-return-15",
+      "orderKey": "seed-order-09",
+      "sku": "COMPLETE-ICE",
+      "reason": "changed-my-mind",
+      "note": "",
+      "daysAfterOrder": 15,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-16",
+      "orderKey": "seed-order-09",
+      "sku": "LIQUID",
+      "reason": "damaged-or-defective",
+      "note": "base seperating on one side, looks like the glue didnt take",
+      "daysAfterOrder": 6,
+      "refund": true,
+      "restock": false
+    },
+    {
+      "key": "seed-return-17",
+      "orderKey": "seed-order-10",
+      "sku": "HYDROGEN-M",
+      "reason": "too-small",
+      "note": "runs small!!",
+      "daysAfterOrder": 11,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-18",
+      "orderKey": "seed-order-10",
+      "sku": "LIQUID",
+      "reason": "damaged-or-defective",
+      "note": "Arrived a week late and then the base was lifting at the nose. Packaging was fine so it left the factory like that",
+      "daysAfterOrder": 10,
+      "refund": true,
+      "restock": false
+    },
+    {
+      "key": "seed-return-19",
+      "orderKey": "seed-order-11",
+      "sku": "VIDEOGRAPHER",
+      "reason": "item-not-as-described",
+      "note": "The finish is nothing like the listing, every fingerprint shows. Its also heavier than I wanted",
+      "daysAfterOrder": 9,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-20",
+      "orderKey": "seed-order-11",
+      "sku": "WAX-SPECIAL",
+      "reason": "received-the-wrong-item",
+      "note": "got the standard wax not the special one",
+      "daysAfterOrder": 5,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-21",
+      "orderKey": "seed-order-12",
+      "sku": "HYDROGEN-M",
+      "reason": "other-reason",
+      "note": "Narrower and shorter than any medium Ive owned. Also the blue is a lot duller than I expected but mainly its the size",
+      "daysAfterOrder": 9,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-22",
+      "orderKey": "seed-order-12",
+      "sku": "LIQUID",
+      "reason": "damaged-or-defective",
+      "note": "defective",
+      "daysAfterOrder": 8,
+      "refund": true,
+      "restock": false
+    },
+    {
+      "key": "seed-return-23",
+      "orderKey": "seed-order-13",
+      "sku": "COMPARE-AT",
+      "reason": "changed-my-mind",
+      "note": "didnt work out",
+      "daysAfterOrder": 11,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-24",
+      "orderKey": "seed-order-13",
+      "sku": "HYDROGEN-M",
+      "reason": "too-small",
+      "note": "Ordered my usual size and its tiny. Pls fix the size guide",
+      "daysAfterOrder": 8,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-25",
+      "orderKey": "seed-order-13",
+      "sku": "VIDEOGRAPHER",
+      "reason": "item-not-as-described",
+      "note": "not what i thought it would look like from the site",
+      "daysAfterOrder": 7,
+      "refund": true,
+      "restock": true
+    },
+    {
+      "key": "seed-return-26",
+      "orderKey": "seed-order-14",
+      "sku": "OXYGEN",
+      "reason": "changed-my-mind",
+      "note": "More than I should be spending tbh",
+      "daysAfterOrder": 10,
+      "refund": false,
+      "restock": true
+    },
+    {
+      "key": "seed-return-27",
+      "orderKey": "seed-order-15",
+      "sku": "LIQUID",
+      "reason": "changed-my-mind",
+      "note": "trip got cancelled so dont need it anymore",
+      "daysAfterOrder": 9,
+      "refund": false,
+      "restock": true
+    },
+    {
+      "key": "seed-return-28",
+      "orderKey": "seed-order-16",
+      "sku": "WAX-STANDARD",
+      "reason": "changed-my-mind",
+      "note": "",
+      "daysAfterOrder": 6,
+      "refund": false,
+      "restock": true
+    },
+    {
+      "key": "seed-return-29",
+      "orderKey": "seed-order-17",
+      "sku": "VIDEOGRAPHER",
+      "reason": "changed-my-mind",
+      "note": "found one cheaper elsewhere",
+      "daysAfterOrder": 8,
+      "refund": false,
+      "restock": true
+    },
+    {
+      "key": "seed-return-30",
+      "orderKey": "seed-order-18",
+      "sku": "HYDROGEN-M",
+      "reason": "other-reason",
+      "note": "n/a",
+      "daysAfterOrder": 6,
+      "refund": false,
+      "restock": true
+    }
+  ]
+}

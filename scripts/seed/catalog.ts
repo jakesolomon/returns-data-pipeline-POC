@@ -9,7 +9,56 @@
 import { readFile } from "node:fs/promises";
 import process from "node:process";
 import { parseArgs } from "node:util";
-import { adminClient, assertNoUserErrors } from "./lib/admin.mjs";
+import {
+  adminClient,
+  assertNoUserErrors,
+  type Admin,
+  type UserError,
+} from "./lib/admin.ts";
+
+interface CatalogVariant {
+  sku: string;
+  optionValue: string;
+  price: string;
+  compareAtPrice?: string;
+  quantity: number;
+}
+
+interface CatalogProduct {
+  title: string;
+  handle: string;
+  vendor: string;
+  productType: string;
+  tags: string[];
+  descriptionHtml: string;
+  optionName: string;
+  variants: CatalogVariant[];
+}
+
+interface Catalog {
+  seedTag: string;
+  products: CatalogProduct[];
+}
+
+interface StoreInfo {
+  shop: { name: string; myshopifyDomain: string; currencyCode: string };
+  location: { id: string; name: string } | null;
+}
+
+interface StoredProduct {
+  tags: string[];
+  variants: {
+    nodes: {
+      sku: string | null;
+      price: string;
+      inventoryQuantity: number | null;
+    }[];
+  };
+}
+
+interface ProductSetResult {
+  productSet: { product: { id: string } | null; userErrors: UserError[] };
+}
 
 const PRODUCT_SET = `
   mutation SeedProduct($input: ProductSetInput!, $identifier: ProductSetIdentifiers) {
@@ -25,7 +74,7 @@ const STORE_INFO = `
     location { id name }
   }`;
 
-function productsByHandleQuery(products) {
+function productsByHandleQuery(products: CatalogProduct[]): string {
   const params = products.map((_, i) => `$h${i}: String!`).join(", ");
   const fields = products.map(
     (_, i) => `p${i}: productByIdentifier(identifier: {handle: $h${i}}) {
@@ -37,15 +86,25 @@ function productsByHandleQuery(products) {
 }
 
 /** Returns the store's current products, in catalog order (null if missing). */
-async function readProducts(admin, products) {
+async function readProducts(
+  admin: Admin,
+  products: CatalogProduct[],
+): Promise<(StoredProduct | null)[]> {
   const variables = Object.fromEntries(
     products.map(({ handle }, i) => [`h${i}`, handle]),
   );
-  const data = await admin(productsByHandleQuery(products), variables);
+  const data = await admin<Record<string, StoredProduct | null>>(
+    productsByHandleQuery(products),
+    variables,
+  );
   return products.map((_, i) => data[`p${i}`]);
 }
 
-function toProductSetInput(product, seedTag, locationId) {
+function toProductSetInput(
+  product: CatalogProduct,
+  seedTag: string,
+  locationId: string,
+) {
   const { optionName, variants, tags, ...fields } = product;
   return {
     ...fields,
@@ -67,7 +126,10 @@ function toProductSetInput(product, seedTag, locationId) {
   };
 }
 
-function findMismatches(products, stored) {
+function findMismatches(
+  products: CatalogProduct[],
+  stored: (StoredProduct | null)[],
+): string[] {
   return products.flatMap((product, i) => {
     if (!stored[i]) return [`${product.handle}: missing`];
     const found = new Map(stored[i].variants.nodes.map((v) => [v.sku, v]));
@@ -94,16 +156,13 @@ async function main() {
       overwrite: { type: "boolean", default: false },
     },
   });
-  if (!/^[a-z0-9-]+\.myshopify\.com$/.test(options.store ?? "")) {
-    throw new Error("Pass the target store: --store <name>.myshopify.com");
-  }
 
-  const { seedTag, products } = JSON.parse(
+  const { seedTag, products }: Catalog = JSON.parse(
     await readFile(new URL("./data/catalog.json", import.meta.url), "utf8"),
   );
   const admin = adminClient(options.store);
 
-  const { shop, location } = await admin(STORE_INFO);
+  const { shop, location } = await admin<StoreInfo>(STORE_INFO);
   if (!location) throw new Error("The store has no primary location.");
   console.log(`Store: ${shop.name} (${shop.myshopifyDomain})`);
   console.log(`Location: ${location.name}\n`);
@@ -143,7 +202,7 @@ async function main() {
 
   console.log();
   for (const product of products) {
-    const { productSet } = await admin(PRODUCT_SET, {
+    const { productSet } = await admin<ProductSetResult>(PRODUCT_SET, {
       identifier: { handle: product.handle },
       input: toProductSetInput(product, seedTag, location.id),
     });

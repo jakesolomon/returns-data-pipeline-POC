@@ -1,0 +1,208 @@
+{
+  "orders": [
+    {
+      "key": "seed-order-01",
+      "daysAgo": 55,
+      "email": "shopper-01@example.com",
+      "skus": [
+        "COMPLETE-ICE",
+        "MINIMAL",
+        "VIDEOGRAPHER",
+        "HYDROGEN-L",
+        "WAX-SPECIAL"
+      ]
+    },
+    {
+      "key": "seed-order-02",
+      "daysAgo": 53,
+      "email": "shopper-02@example.com",
+      "skus": [
+        "MINIMAL",
+        "LIQUID",
+        "HYDROGEN-L",
+        "COMPLETE-ELECTRIC",
+        "WAX-STANDARD"
+      ]
+    },
+    {
+      "key": "seed-order-03",
+      "daysAgo": 50,
+      "email": "shopper-03@example.com",
+      "skus": [
+        "HYDROGEN-L",
+        "COMPLETE-ICE",
+        "VIDEOGRAPHER",
+        "WAX-STANDARD",
+        "COMPLETE-DAWN"
+      ]
+    },
+    {
+      "key": "seed-order-04",
+      "daysAgo": 47,
+      "email": "shopper-04@example.com",
+      "skus": ["LIQUID", "HYDROGEN-L", "WAX-SAMPLE", "HYDROGEN-M", "MINIMAL"]
+    },
+    {
+      "key": "seed-order-05",
+      "daysAgo": 44,
+      "email": "shopper-05@example.com",
+      "skus": [
+        "HYDROGEN-L",
+        "COMPLETE-POWDER",
+        "COMPLETE-ELECTRIC",
+        "HYDROGEN-M",
+        "VIDEOGRAPHER"
+      ]
+    },
+    {
+      "key": "seed-order-06",
+      "daysAgo": 41,
+      "email": "shopper-06@example.com",
+      "skus": [
+        "LIQUID",
+        "HYDROGEN-M",
+        "WAX-SAMPLE",
+        "MINIMAL",
+        "COMPLETE-POWDER"
+      ]
+    },
+    {
+      "key": "seed-order-07",
+      "daysAgo": 39,
+      "email": "shopper-07@example.com",
+      "skus": [
+        "LIQUID",
+        "COMPARE-AT",
+        "WAX-SPECIAL",
+        "VIDEOGRAPHER",
+        "WAX-STANDARD"
+      ]
+    },
+    {
+      "key": "seed-order-08",
+      "daysAgo": 37,
+      "email": "shopper-08@example.com",
+      "skus": ["LIQUID", "HYDROGEN-S", "HIDDEN", "COMPARE-AT", "WAX-STANDARD"]
+    },
+    {
+      "key": "seed-order-09",
+      "daysAgo": 35,
+      "email": "shopper-09@example.com",
+      "skus": [
+        "VIDEOGRAPHER",
+        "LIQUID",
+        "COMPLETE-ICE",
+        "COMPLETE-DAWN",
+        "WAX-STANDARD"
+      ]
+    },
+    {
+      "key": "seed-order-10",
+      "daysAgo": 33,
+      "email": "shopper-10@example.com",
+      "skus": [
+        "WAX-SPECIAL",
+        "COMPLETE-ELECTRIC",
+        "HYDROGEN-M",
+        "LIQUID",
+        "MINIMAL"
+      ]
+    },
+    {
+      "key": "seed-order-11",
+      "daysAgo": 31,
+      "email": "shopper-11@example.com",
+      "skus": ["LIQUID", "VIDEOGRAPHER", "WAX-SPECIAL", "OXYGEN", "COMPARE-AT"]
+    },
+    {
+      "key": "seed-order-12",
+      "daysAgo": 28,
+      "email": "shopper-12@example.com",
+      "skus": ["OXYGEN", "COMPLETE-ICE", "WAX-SPECIAL", "LIQUID", "HYDROGEN-M"]
+    },
+    {
+      "key": "seed-order-13",
+      "daysAgo": 25,
+      "email": "shopper-13@example.com",
+      "skus": [
+        "HYDROGEN-M",
+        "VIDEOGRAPHER",
+        "COMPARE-AT",
+        "COMPLETE-POWDER",
+        "HIDDEN"
+      ]
+    },
+    {
+      "key": "seed-order-14",
+      "daysAgo": 22,
+      "email": "shopper-14@example.com",
+      "skus": [
+        "COMPLETE-SUNSET",
+        "COMPARE-AT",
+        "WAX-STANDARD",
+        "OXYGEN",
+        "LIQUID"
+      ]
+    },
+    {
+      "key": "seed-order-15",
+      "daysAgo": 19,
+      "email": "shopper-15@example.com",
+      "skus": [
+        "COMPLETE-SUNSET",
+        "VIDEOGRAPHER",
+        "WAX-STANDARD",
+        "LIQUID",
+        "COMPLETE-POWDER"
+      ]
+    },
+    {
+      "key": "seed-order-16",
+      "daysAgo": 16,
+      "email": "shopper-16@example.com",
+      "skus": [
+        "WAX-SAMPLE",
+        "LIQUID",
+        "COMPLETE-ICE",
+        "WAX-STANDARD",
+        "MINIMAL"
+      ]
+    },
+    {
+      "key": "seed-order-17",
+      "daysAgo": 14,
+      "email": "shopper-17@example.com",
+      "skus": ["VIDEOGRAPHER", "LIQUID", "HIDDEN", "MINIMAL", "HYDROGEN-S"]
+    },
+    {
+      "key": "seed-order-18",
+      "daysAgo": 11,
+      "email": "shopper-18@example.com",
+      "skus": [
+        "HYDROGEN-S",
+        "COMPARE-AT",
+        "VIDEOGRAPHER",
+        "COMPLETE-POWDER",
+        "HYDROGEN-M"
+      ]
+    },
+    {
+      "key": "seed-order-19",
+      "daysAgo": 9,
+      "email": "shopper-19@example.com",
+      "skus": ["COMPARE-AT", "LIQUID", "OXYGEN", "HYDROGEN-M", "VIDEOGRAPHER"]
+    },
+    {
+      "key": "seed-order-20",
+      "daysAgo": 7,
+      "email": "shopper-20@example.com",
+      "skus": [
+        "VIDEOGRAPHER",
+        "WAX-STANDARD",
+        "HYDROGEN-M",
+        "COMPLETE-ICE",
+        "HYDROGEN-S"
+      ]
+    }
+  ]
+}

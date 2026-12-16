@@ -1,0 +1,207 @@
+{
+  "seedTag": "returns-seed",
+  "products": [
+    {
+      "title": "The Complete Snowboard",
+      "handle": "the-complete-snowboard",
+      "vendor": "Snowboard Vendor",
+      "productType": "snowboard",
+      "tags": ["Premium", "Snow", "Snowboard", "Sport", "Winter"],
+      "descriptionHtml": "This <b>PREMIUM</b> <i>snowboard</i> is so <b>SUPER</b><i>DUPER</i> awesome!",
+      "optionName": "Color",
+      "variants": [
+        {
+          "sku": "COMPLETE-ICE",
+          "optionValue": "Ice",
+          "price": "699.95",
+          "quantity": 50
+        },
+        {
+          "sku": "COMPLETE-DAWN",
+          "optionValue": "Dawn",
+          "price": "699.95",
+          "quantity": 50
+        },
+        {
+          "sku": "COMPLETE-POWDER",
+          "optionValue": "Powder",
+          "price": "699.95",
+          "quantity": 50
+        },
+        {
+          "sku": "COMPLETE-ELECTRIC",
+          "optionValue": "Electric",
+          "price": "699.95",
+          "quantity": 50
+        },
+        {
+          "sku": "COMPLETE-SUNSET",
+          "optionValue": "Sunset",
+          "price": "699.95",
+          "quantity": 50
+        }
+      ]
+    },
+    {
+      "title": "The Collection Snowboard: Hydrogen",
+      "handle": "the-collection-snowboard-hydrogen",
+      "vendor": "Hydrogen Vendor",
+      "productType": "snowboard",
+      "tags": ["Accessory", "Sport", "Winter"],
+      "descriptionHtml": "",
+      "optionName": "Size",
+      "variants": [
+        {
+          "sku": "HYDROGEN-S",
+          "optionValue": "S",
+          "price": "600.00",
+          "quantity": 50
+        },
+        {
+          "sku": "HYDROGEN-M",
+          "optionValue": "M",
+          "price": "600.00",
+          "quantity": 50
+        },
+        {
+          "sku": "HYDROGEN-L",
+          "optionValue": "L",
+          "price": "600.00",
+          "quantity": 50
+        }
+      ]
+    },
+    {
+      "title": "The Collection Snowboard: Liquid",
+      "handle": "the-collection-snowboard-liquid",
+      "vendor": "Hydrogen Vendor",
+      "productType": "snowboard",
+      "tags": ["Accessory", "Sport", "Winter"],
+      "descriptionHtml": "",
+      "optionName": "Title",
+      "variants": [
+        {
+          "sku": "LIQUID",
+          "optionValue": "Default Title",
+          "price": "749.95",
+          "quantity": 50
+        }
+      ]
+    },
+    {
+      "title": "The Videographer Snowboard",
+      "handle": "the-videographer-snowboard",
+      "vendor": "House Brand",
+      "productType": "snowboard",
+      "tags": [],
+      "descriptionHtml": "",
+      "optionName": "Title",
+      "variants": [
+        {
+          "sku": "VIDEOGRAPHER",
+          "optionValue": "Default Title",
+          "price": "885.95",
+          "quantity": 50
+        }
+      ]
+    },
+    {
+      "title": "The Collection Snowboard: Oxygen",
+      "handle": "the-collection-snowboard-oxygen",
+      "vendor": "Hydrogen Vendor",
+      "productType": "snowboard",
+      "tags": ["Accessory", "Sport", "Winter"],
+      "descriptionHtml": "",
+      "optionName": "Title",
+      "variants": [
+        {
+          "sku": "OXYGEN",
+          "optionValue": "Default Title",
+          "price": "1025.00",
+          "quantity": 50
+        }
+      ]
+    },
+    {
+      "title": "The Minimal Snowboard",
+      "handle": "the-minimal-snowboard",
+      "vendor": "House Brand",
+      "productType": "snowboard",
+      "tags": [],
+      "descriptionHtml": "",
+      "optionName": "Title",
+      "variants": [
+        {
+          "sku": "MINIMAL",
+          "optionValue": "Default Title",
+          "price": "885.95",
+          "quantity": 50
+        }
+      ]
+    },
+    {
+      "title": "The Compare at Price Snowboard",
+      "handle": "the-compare-at-price-snowboard",
+      "vendor": "House Brand",
+      "productType": "snowboard",
+      "tags": ["Accessory", "Sport", "Winter"],
+      "descriptionHtml": "",
+      "optionName": "Title",
+      "variants": [
+        {
+          "sku": "COMPARE-AT",
+          "optionValue": "Default Title",
+          "price": "785.95",
+          "compareAtPrice": "885.95",
+          "quantity": 50
+        }
+      ]
+    },
+    {
+      "title": "The Hidden Snowboard",
+      "handle": "the-hidden-snowboard",
+      "vendor": "Snowboard Vendor",
+      "productType": "snowboard",
+      "tags": ["Premium", "Snow", "Snowboard", "Sport", "Winter"],
+      "descriptionHtml": "",
+      "optionName": "Title",
+      "variants": [
+        {
+          "sku": "HIDDEN",
+          "optionValue": "Default Title",
+          "price": "749.95",
+          "quantity": 50
+        }
+      ]
+    },
+    {
+      "title": "Ski Wax",
+      "handle": "ski-wax",
+      "vendor": "House Brand",
+      "productType": "accessories",
+      "tags": ["Accessory", "Sport", "Winter"],
+      "descriptionHtml": "",
+      "optionName": "Type",
+      "variants": [
+        {
+          "sku": "WAX-STANDARD",
+          "optionValue": "Standard",
+          "price": "24.95",
+          "quantity": 50
+        },
+        {
+          "sku": "WAX-SPECIAL",
+          "optionValue": "Special",
+          "price": "49.95",
+          "quantity": 50
+        },
+        {
+          "sku": "WAX-SAMPLE",
+          "optionValue": "Sample",
+          "price": "9.95",
+          "quantity": 50
+        }
+      ]
+    }
+  ]
+}

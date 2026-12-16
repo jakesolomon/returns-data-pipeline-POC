@@ -10,9 +10,9 @@ patterns.
 
 ## Status
 
-- **Built:** scripts that seed a dev store with products, orders and returns.
-- **Not built yet:** the pipeline itself. The code in `app/` is still the
-  starter code from Shopify's React Router template.
+- **Built:** scripts that seed a dev store with products, orders and returns, and
+  an [export](#export) of that data from the app's home page.
+- **Not built yet:** saving the export to S3 and giving it to a model.
 
 ## Setup
 
@@ -85,8 +85,8 @@ npm run dev -- --tunnel-url=https://<your-tunnel-host>:<port>
 ### S3 bucket
 
 The pipeline will write its output, as JSONL files, to a private S3 bucket in
-your own AWS account. Nothing writes to it yet, so you can skip this until the
-pipeline is built. The seed scripts don't need it.
+your own AWS account. Nothing writes to it yet, so you can skip this for now. The
+seed scripts and the export don't need it.
 
 1. [Create an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html).
    Leave **Block Public Access** on, because the output may include customer
@@ -176,16 +176,38 @@ on a fresh clone, run `seed:orders` again to recreate it.
 [docs/demo-guide.md](docs/demo-guide.md) lists the patterns planted in the data,
 questions to ask and the answers to expect. Don't give it to the model.
 
+## Export
+
+On the app's home page, **Start export** runs a Shopify
+[bulk query](https://shopify.dev/docs/api/usage/bulk-operations/queries) over
+the store's orders. When it finishes, **Download latest** gives you a JSONL file.
+
+Each row is one unit ordered, so an item bought three times gives three rows. It
+has the order, product and price, plus the return's status, reason, notes and
+refund if that unit was returned. `ExportRow` in `app/returns-export/rows.ts`
+lists every column.
+
+- **Canceled and declined returns are left out**, so those units count as not
+  returned.
+- **Refund amounts are for the whole return.** Shopify's bulk query limits rule
+  out amounts per item. If a return has several units, `returnTotalRefunded`
+  repeats on each row, so don't sum it.
+- **Refunds made without a return** have no amount or date. They only lower
+  `lineCurrentQuantity`.
+- **Customer details are left out**, but notes are free text and may contain
+  some.
+
 ## Project structure
 
-| Path                 | Contents                                              |
-| -------------------- | ----------------------------------------------------- |
-| `app/`               | The Shopify app: routes, webhooks and authentication  |
-| `docs/`              | The demo guide                                        |
-| `prisma/`            | Schema and migrations for session storage             |
-| `scripts/seed/`      | The seed scripts, with shared helpers in `lib/`       |
-| `scripts/seed/data/` | The products, orders and returns to create, as JSON   |
-| `shopify.app.toml`   | App configuration: access scopes, webhooks and events |
+| Path                  | Contents                                              |
+| --------------------- | ----------------------------------------------------- |
+| `app/`                | The Shopify app: routes, webhooks and authentication  |
+| `app/returns-export/` | The bulk query, and the code that turns it into rows  |
+| `docs/`               | The demo guide                                        |
+| `prisma/`             | Schema and migrations for session storage             |
+| `scripts/seed/`       | The seed scripts, with shared helpers in `lib/`       |
+| `scripts/seed/data/`  | The products, orders and returns to create, as JSON   |
+| `shopify.app.toml`    | App configuration: access scopes, webhooks and events |
 
 To check changes, run `npm run typecheck` and `npm run lint`.
 
@@ -206,6 +228,10 @@ To check changes, run `npm run typecheck` and `npm run lint`.
   model in a usable form, not how accurate it would be on real returns.
 - **Return and refund dates aren't realistic.** Shopify can't backdate them, so
   they all carry the day the script ran. Use order dates for trends.
+- **Only recent orders are exported.** Shopify limits apps to the last 60 days of
+  orders unless it approves them for the `read_all_orders` scope.
+- **The export is built in memory.** That's fine for a dev store, but a large
+  store would need it streamed.
 
 ## Further reading
 

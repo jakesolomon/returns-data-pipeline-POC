@@ -1,5 +1,5 @@
 {
-  "name": "store-event-poc",
+  "name": "returns-data-pipeline-poc",
   "private": true,
   "scripts": {
     "build": "react-router build",

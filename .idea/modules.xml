@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/store-event-poc.iml" filepath="$PROJECT_DIR$/.idea/store-event-poc.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/returns-data-pipeline-poc.iml" filepath="$PROJECT_DIR$/.idea/returns-data-pipeline-poc.iml" />
     </modules>
   </component>
 </project>

@@ -63,10 +63,79 @@ You need Node.js 22.20 or later in the 22.x line, or 24.5 or later.
    npm run dev
    ```
 
-There's no `.env` file to create: the Shopify CLI supplies the environment
-variables and prepares the local SQLite database, which only stores sessions.
+During development, the app runs on your local dev server. Shopify shows it in a
+frame inside the store admin, and a temporary tunnel connects the two by giving
+your laptop a public web address.
+
+The Shopify CLI supplies Shopify's environment variables and prepares the local
+SQLite database, which only stores sessions. The only variables you set yourself
+are the ones for the [S3 bucket](#s3-bucket).
 
 If you see `The table main.Session does not exist`, run `npm run setup`.
+
+If the app page fails to connect, the tunnel may not be ready yet: wait a few
+seconds and refresh. If it keeps failing, use a stable tunnel such as
+[ngrok](https://ngrok.com/). Start the tunnel first, then run the app with its
+address, including the local port it forwards to:
+
+```shell
+npm run dev -- --tunnel-url=https://<your-tunnel-host>:<port>
+```
+
+### S3 bucket
+
+The pipeline will write its output, as JSONL files, to a private S3 bucket in
+your own AWS account. Nothing writes to it yet, so you can skip this until the
+pipeline is built. The seed scripts don't need it.
+
+1. [Create an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html).
+   Leave **Block Public Access** on, because the output may include customer
+   notes.
+
+2. In the same AWS account,
+   [create an IAM user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html)
+   without console access, such as `returns-pipeline`. Attach this inline
+   policy, with your bucket's name:
+
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Effect": "Allow",
+         "Action": ["s3:PutObject", "s3:GetObject"],
+         "Resource": "arn:aws:s3:::YOUR_BUCKET/*"
+       }
+     ]
+   }
+   ```
+
+   `s3:GetObject` is there for download links: a pre-signed URL only works if
+   the user that signed it can read the file.
+
+3. Create an access key for that user and add it to `~/.aws/credentials`, which
+   keeps it out of this repo:
+
+   ```ini
+   [returns-pipeline]
+   aws_access_key_id = ...
+   aws_secret_access_key = ...
+   ```
+
+4. Copy the example environment file, then fill in your bucket's name and
+   region:
+
+   ```shell
+   cp .env.example .env
+   ```
+
+   Keep `AWS_PROFILE` set. Without it, the AWS SDK may use your default AWS
+   credentials instead.
+
+5. If the app is running, restart `npm run dev` to load the new values.
+
+This setup is for local development. A deployed app should use an IAM role or
+its host's secret settings instead.
 
 ## Seed data
 

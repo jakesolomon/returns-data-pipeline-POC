@@ -15,6 +15,7 @@
     "seed:catalog": "node scripts/seed/catalog.ts",
     "seed:orders": "node scripts/seed/orders.ts",
     "seed:returns": "node scripts/seed/returns.ts",
+    "demo:reset": "node scripts/demo-reset.ts",
     "lint": "eslint --ignore-path .gitignore --cache --cache-location ./node_modules/.cache/eslint .",
     "shopify": "shopify",
     "prisma": "prisma",

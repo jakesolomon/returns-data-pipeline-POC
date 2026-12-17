@@ -50,11 +50,14 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const saved = await latestSavedExport(session.shop);
   return {
     state: exportState(latest, saved?.operationId),
-    saved: saved && {
-      completedAt: saved.completedAt.toISOString(),
-      orderCount: saved.orderCount,
-      rowCount: saved.rowCount,
-    },
+    saved:
+      saved && !saved.hiddenAt
+        ? {
+            completedAt: saved.completedAt.toISOString(),
+            orderCount: saved.orderCount,
+            rowCount: saved.rowCount,
+          }
+        : null,
   };
 };
 

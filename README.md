@@ -199,6 +199,18 @@ on a fresh clone, run `seed:orders` again to recreate it.
 [docs/demo-guide.md](docs/demo-guide.md) lists the patterns planted in the data,
 questions to ask and the answers to expect. Don't give it to the model.
 
+### Resetting between demos
+
+To make the app's home page look as if nothing has been exported yet, run this
+and refresh the page:
+
+```shell
+npm run demo:reset
+```
+
+It only hides past exports in the local database. You stay signed in, and the
+files in S3 and the store's data aren't touched.
+
 ## Export
 
 On the app's home page, **Start export** runs a Shopify
@@ -235,15 +247,16 @@ lists every column.
 
 ## Project structure
 
-| Path                  | Contents                                              |
-| --------------------- | ----------------------------------------------------- |
-| `app/`                | The Shopify app: routes, webhooks and authentication  |
-| `app/returns-export/` | The bulk query, its rows and saving them to S3        |
-| `docs/`               | The demo guide                                        |
-| `prisma/`             | Schema and migrations for sessions and saved exports  |
-| `scripts/seed/`       | The seed scripts, with shared helpers in `lib/`       |
-| `scripts/seed/data/`  | The products, orders and returns to create, as JSON   |
-| `shopify.app.toml`    | App configuration: access scopes and webhooks         |
+| Path                    | Contents                                             |
+| ----------------------- | ---------------------------------------------------- |
+| `app/`                  | The Shopify app: routes, webhooks and authentication |
+| `app/returns-export/`   | The bulk query, its rows and saving them to S3       |
+| `docs/`                 | The demo guide                                       |
+| `prisma/`               | Schema and migrations for sessions and saved exports |
+| `scripts/demo-reset.ts` | Hides past exports before a demo                     |
+| `scripts/seed/`         | The seed scripts, with shared helpers in `lib/`      |
+| `scripts/seed/data/`    | The products, orders and returns to create, as JSON  |
+| `shopify.app.toml`      | App configuration: access scopes and webhooks        |
 
 To check changes, run `npm run typecheck` and `npm run lint`.
 

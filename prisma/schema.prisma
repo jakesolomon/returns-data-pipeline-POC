@@ -43,6 +43,8 @@ model SavedExport {
   completedAt DateTime
   orderCount  Int
   rowCount    Int
+  /// Set by `npm run demo:reset` to keep the export off the home page.
+  hiddenAt    DateTime?
 
   @@index([shop, completedAt])
 }

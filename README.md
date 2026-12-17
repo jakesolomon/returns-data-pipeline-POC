@@ -76,10 +76,24 @@ only variables you set yourself are the ones for the [S3 bucket](#s3-bucket).
 
 If you see `The table main.Session does not exist`, run `npm run setup`.
 
-If the app page fails to connect, the tunnel may not be ready yet: wait a few
-seconds and refresh. If it keeps failing, use a stable tunnel such as
-[ngrok](https://ngrok.com/). Start the tunnel first, then run the app with its
-address, including the local port it forwards to:
+If the app page fails to connect, the tunnel's address may not be live yet, even
+if the CLI says the app is ready. This usually takes a few seconds but can take
+several minutes. Wait and refresh before restarting, because a restart creates a
+new address and starts the wait again.
+
+To skip the tunnel, run the app on localhost:
+
+```shell
+npm run dev -- --use-localhost
+```
+
+The CLI may ask to install a local HTTPS certificate. Open the app in a browser
+on the same computer. Shopify can't send webhooks to localhost, so finished
+[exports](#export) aren't saved to S3 in this mode.
+
+To test exports when the default tunnel keeps failing, use your own, such as
+[ngrok](https://ngrok.com/). Start it first, then run the app with its address,
+including the local port it forwards to:
 
 ```shell
 npm run dev -- --tunnel-url=https://<your-tunnel-host>:<port>

@@ -4,6 +4,9 @@ client_id = "8e8cec76ea6071035152b990f45b6a3f"
 name = "Returns-data-pipeline-POC"
 application_url = "https://example.com"
 embedded = true
+# Keeps the CLI from loading shopify.web.toml copies in .claude/worktrees: an explicit
+# glob skips dot-folders, the default doesn't. "." doesn't work, it matches nothing.
+web_directories = [ "**" ]
 
 [build]
 automatically_update_urls_on_dev = true

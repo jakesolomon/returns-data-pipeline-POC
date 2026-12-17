@@ -236,7 +236,7 @@ lists every column.
 | `prisma/`             | Schema and migrations for sessions and saved exports  |
 | `scripts/seed/`       | The seed scripts, with shared helpers in `lib/`       |
 | `scripts/seed/data/`  | The products, orders and returns to create, as JSON   |
-| `shopify.app.toml`    | App configuration: access scopes, webhooks and events |
+| `shopify.app.toml`    | App configuration: access scopes and webhooks         |
 
 To check changes, run `npm run typecheck` and `npm run lint`.
 

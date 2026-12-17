@@ -91,12 +91,19 @@ The CLI may ask to install a local HTTPS certificate. Open the app in a browser
 on the same computer. Shopify can't send webhooks to localhost, so finished
 [exports](#export) aren't saved to S3 in this mode.
 
-To test exports when the default tunnel keeps failing, use your own, such as
-[ngrok](https://ngrok.com/). Start it first, then run the app with its address,
-including the local port it forwards to:
+To test exports when the default tunnel keeps failing, use
+[ngrok](https://ngrok.com/). A free account includes a fixed address, so there's
+no new one to wait for on each restart. After installing ngrok and adding your
+authtoken, start the tunnel and leave it running:
 
 ```shell
-npm run dev -- --tunnel-url=https://<your-tunnel-host>:<port>
+ngrok http 8080 --url https://<your-ngrok-domain>
+```
+
+Then start the app in a second terminal. The port must match the one above:
+
+```shell
+npm run dev -- --tunnel-url=https://<your-ngrok-domain>:8080
 ```
 
 ### S3 bucket

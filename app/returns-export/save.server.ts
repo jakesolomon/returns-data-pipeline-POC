@@ -1,8 +1,8 @@
 import type { SavedExport } from "@prisma/client";
 import prisma from "../db.server";
 import type { BulkExport } from "./bulk.server";
-import { toRows } from "./rows";
-import { uploadJsonl } from "./storage.server";
+import { toRows, type ExportRow } from "./rows";
+import { readText, uploadJsonl } from "./storage.server";
 
 /** For example returns-export/<shop>/2026-12-16T22-57-24Z-9046442246317.jsonl */
 function fileKey(shop: string, { id, createdAt }: BulkExport): string {
@@ -53,4 +53,15 @@ export function latestSavedExport(shop: string): Promise<SavedExport | null> {
     where: { shop },
     orderBy: { completedAt: "desc" },
   });
+}
+
+/** Reads an export's rows back from its file in S3. */
+export async function readSavedRows({
+  key,
+}: SavedExport): Promise<ExportRow[]> {
+  const jsonl = await readText(key);
+  return jsonl
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => JSON.parse(line) as ExportRow);
 }

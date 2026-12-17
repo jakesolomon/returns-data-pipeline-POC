@@ -1,18 +1,19 @@
 # Returns data pipeline POC
 
-A Shopify app that explores whether a store's returns data, customer notes
-included, can give a model enough to explain why products come back.
+A Shopify app that exports a store's orders and returns, customer notes
+included, to S3 as clean, analysis-ready data.
 
-Reason codes alone often mislead. A customer might pick "changed my mind" and
-then write that the board felt a size too small. This project seeds a dev store
-with returns like that, so a model's answers can be checked against known
-patterns.
+The notes matter because reason codes alone can mislead. A customer might pick
+"changed my mind" and then write that the board felt a size too small. This
+project seeds a dev store with returns like that, so any analysis of the export
+can be checked against known patterns.
 
 ## Status
 
-- **Built:** scripts that seed a dev store with products, orders and returns, and
-  an [export](#export) of that data to S3.
-- **Not built yet:** processing or displaying exported data on app UI.
+- **Built:** scripts that seed a dev store with products, orders and returns, an
+  [export](#export) of that data to S3, and a short summary of the saved file on
+  the app's home page.
+- **Not built yet:** analysis of the exported data beyond that summary.
 
 ## Setup
 
@@ -229,6 +230,13 @@ returns-export/<store>.myshopify.com/2026-12-16T23-03-38Z-9046683582637.jsonl
 If the page says an export wasn't saved, look for the error in the `npm run dev`
 output. Shopify resends a failed webhook for up to 4 hours, so the file may still
 arrive once the problem is fixed.
+
+Below the export controls, **What's in the export** shows each product's return
+rate and up to five customer notes. It reads the latest saved file back from S3,
+not Shopify, and is hidden while an export runs. To favor notes that add
+something to the reason code, it skips ones that repeat a word from the reason,
+then takes the longest for each product and reason. `summarize` in
+`app/returns-export/summary.ts` does the calculations.
 
 Each row is one unit ordered, so an item bought three times gives three rows. It
 has the order, product and price, plus the return's status, reason, notes and

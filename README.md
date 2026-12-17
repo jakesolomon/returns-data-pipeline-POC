@@ -283,6 +283,43 @@ To check changes, run `npm run typecheck` and `npm run lint`.
   store would need it streamed, and saved outside the webhook request, which
   Shopify cuts off after five seconds.
 
+## Next steps
+
+None of this is built yet. This is the plan for turning the manual export into a
+daily sync, in build order:
+
+1. **Record each export when it starts.** `latestExport()` takes the app's newest
+   bulk query, and the webhook saves any that completes. Both break once there's
+   a second kind. Store the ID that `startExport()` gets back, with its kind and
+   status, and look exports up by that.
+2. **Save outside the webhook request.** The webhook should only mark the export
+   as finished and reply within
+   [five seconds](https://shopify.dev/docs/apps/build/webhooks/verify-deliveries).
+   A background worker then builds and uploads the file.
+3. **Recover missed webhooks.**
+   [Delivery isn't guaranteed](https://shopify.dev/docs/apps/build/apis/graphql-admin/bulk-operations/queries),
+   so the worker should also check Shopify for recorded exports that were never
+   saved. Result files expire after seven days. After that, run the export again.
+4. **Merge by order.** A new return can change which unit's row it lands on, so
+   replace all of an order's rows together. Keep one file per export, and after
+   each one write a new full file: the previous full file with those orders' rows
+   swapped out. Merge one export at a time, oldest first. **Download latest**
+   should use the full file.
+5. **Fetch only changed orders.** Filter on `updated_at`, from an hour before the
+   last saved export started. Shopify's docs don't say whether a return changes
+   its order's
+   [`updatedAt`](https://shopify.dev/docs/api/admin-graphql/2026-07/objects/Order#field-Order.fields.updatedAt),
+   so test creating, editing and closing one. If it doesn't, use the
+   [return webhooks](https://shopify.dev/docs/apps/build/orders-fulfillment/returns-apps)
+   to collect order IDs.
+6. **Add [`read_all_orders`](https://shopify.dev/docs/api/usage/access-scopes#orders-permissions).**
+   Without it, returns and refunds made after an order is 60 days old are missed,
+   and its rows go stale. Once it's granted, run one full export.
+7. **Schedule it.** A daily cron job starts the export for each store, using
+   [`unauthenticated.admin(shop)`](https://shopify.dev/docs/api/shopify-app-react-router/v4/unauthenticated/unauthenticated-admin).
+   It needs no signed-in user: it loads the store's saved offline token and
+   refreshes it if needed.
+
 ## Further reading
 
 - [Shopify's React Router app template](https://github.com/Shopify/shopify-app-template-react-router#readme),
